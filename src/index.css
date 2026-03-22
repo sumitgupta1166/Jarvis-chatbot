@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --jarvis-red: #c0392b;
+  --jarvis-red-bright: #e74c3c;
+  --jarvis-gold: #f39c12;
+  --jarvis-gold-bright: #f1c40f;
+  --jarvis-blue: #1a9fd4;
+  --jarvis-blue-dim: #0a4f6e;
+  --bg-deep: #020408;
+  --bg-panel: #060d14;
+  --bg-card: #0a1520;
+  --bg-input: #081018;
+  --border-dim: rgba(26, 159, 212, 0.2);
+  --border-glow: rgba(26, 159, 212, 0.6);
+  --text-primary: #e8f4f8;
+  --text-secondary: #7fb8d4;
+  --text-muted: #3a6a82;
+  --scan-line: rgba(26, 159, 212, 0.03);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #root { height: 100%; width: 100%; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, var(--scan-line) 0px, var(--scan-line) 1px, transparent 1px, transparent 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+  z-index: 9998;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--jarvis-blue-dim); border-radius: 2px; }
+
+@keyframes hud-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes flicker { 0%, 97%, 100% { opacity: 1; } 98% { opacity: 0.3; } 99% { opacity: 0.8; } }
+@keyframes message-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes thinking-dot { 0%, 80%, 100% { transform: scale(0.5); opacity: 0.2; } 40% { transform: scale(1); opacity: 1; } }
+@keyframes sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes glow-pulse { 0%, 100% { box-shadow: 0 0 8px rgba(26,159,212,0.3); } 50% { box-shadow: 0 0 20px rgba(26,159,212,0.7); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }

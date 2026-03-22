@@ -1,0 +1,109 @@
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  animation: message-in 0.3s ease both;
+  max-width: 780px;
+  width: 100%;
+}
+.rowUser { flex-direction: row-reverse; align-self: flex-end; }
+.rowBot { flex-direction: row; align-self: flex-start; }
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.avatarBot {
+  background: rgba(192, 57, 43, 0.15);
+  border: 1px solid rgba(192, 57, 43, 0.4);
+  color: var(--jarvis-red-bright);
+}
+.avatarUser {
+  background: rgba(26, 159, 212, 0.1);
+  border: 1px solid var(--border-dim);
+  color: var(--text-secondary);
+}
+
+.jarvisLetter {
+  font-family: 'Orbitron', monospace;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--jarvis-red-bright);
+  text-shadow: 0 0 12px rgba(231,76,60,0.6);
+}
+
+.bubble {
+  border-radius: 4px;
+  padding: 12px 16px;
+  max-width: calc(100% - 50px);
+  position: relative;
+}
+
+.bubbleBot {
+  background: rgba(10, 21, 32, 0.9);
+  border: 1px solid var(--border-dim);
+  border-left: 2px solid var(--jarvis-red);
+}
+.bubbleUser {
+  background: rgba(26, 159, 212, 0.08);
+  border: 1px solid rgba(26, 159, 212, 0.25);
+  border-right: 2px solid var(--jarvis-blue);
+}
+
+.sender {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.senderName {
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--jarvis-red-bright);
+}
+.senderDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--jarvis-blue);
+  animation: hud-pulse 2s ease-in-out infinite;
+}
+
+.senderUser {
+  margin-top: 8px;
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.content {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.content p { margin-bottom: 8px; }
+.content p:last-child { margin-bottom: 0; }
+.content strong { color: var(--jarvis-gold-bright); font-weight: 700; }
+.content em { color: var(--text-secondary); font-style: italic; }
+.content code {
+  font-family: 'Courier New', monospace;
+  background: rgba(26,159,212,0.1);
+  border: 1px solid var(--border-dim);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  color: var(--jarvis-blue);
+}
